@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wheel Strategy Analyzer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="control-panel">
+          <div>
+            <p class="eyebrow">Indian Options</p>
+            <h1>Wheel Analyzer</h1>
+          </div>
+
+          <form id="analyzeForm">
+            <label>
+              Yahoo Symbol
+              <input name="symbol" value="RELIANCE.NS" required />
+            </label>
+            <div class="grid-two">
+              <label>
+                DTE
+                <input name="dte" type="number" value="30" min="1" max="365" required />
+              </label>
+              <label>
+                Lot Size
+                <input name="lot_size" type="number" value="250" min="1" required />
+              </label>
+            </div>
+            <label>
+              Capital Available
+              <input name="capital" type="number" value="500000" min="0" step="1000" required />
+            </label>
+            <label>
+              Risk-Free Rate
+              <input name="risk_free_rate" type="number" value="0.05" min="0" max="1" step="0.005" required />
+            </label>
+            <label class="file-drop">
+              <span>Option Chain CSV</span>
+              <input name="option_chain" type="file" accept=".csv" required />
+            </label>
+            <button type="submit">Analyze</button>
+          </form>
+          <a class="sample-link" href="/sample_option_chain.csv">Sample CSV</a>
+        </aside>
+
+        <section class="results">
+          <div id="status" class="status">Upload an option-chain CSV to compare live premiums against 3-year Black-Scholes values.</div>
+
+          <div id="snapshot" class="metrics"></div>
+
+          <section class="chart-row">
+            <div class="chart-panel">
+              <div class="section-title">Candidate Score</div>
+              <canvas id="scoreChart" width="900" height="260"></canvas>
+            </div>
+          </section>
+
+          <div class="tables">
+            <section>
+              <div class="section-title">Cash-Secured Puts</div>
+              <div id="cspTable" class="table-shell"></div>
+            </section>
+            <section>
+              <div class="section-title">Covered Calls</div>
+              <div id="ccTable" class="table-shell"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
